@@ -61,7 +61,8 @@ def shell(script, env_extra, cwd):
 
 
 def fallback_block():
-    """SKILL.md §7's bare-printf snippet, placeholders filled, verbatim otherwise."""
+    """The bare-printf snippet from SKILL.md or references/manual-register.md,
+    placeholders filled, verbatim otherwise."""
     block = None
     for path in (SKILL, os.path.join(os.path.dirname(HERE), "references", "manual-register.md")):
         try:
@@ -143,7 +144,7 @@ def test_fallback_commands_run(text):
         check(r.returncode == 0 and "dayjs" in r.stdout,
               "grep fallback: case-insensitive literal match")
 
-        # The printf fallback is executed exactly as SKILL.md §7 prints it, with
+        # The printf fallback is executed exactly as the skill prints it, with
         # the placeholders filled in. Running the prose itself is the only way to
         # catch a block that reads fine and fails on the user's shell.
         skill_printf = fallback_block()
@@ -181,11 +182,20 @@ def test_no_stale_host_names(text):
         check(name not in text, "skill does not name %s" % name)
 
 
+def test_reference_links_resolve(text):
+    """Every relative markdown link in SKILL.md points at a file that exists."""
+    base = os.path.dirname(SKILL)
+    for target in re.findall(r"\]\((references/[^)]+)\)", text):
+        check(os.path.isfile(os.path.join(base, target)),
+              "reference link exists: %s" % target)
+
+
 def main():
     text = body()
     for fn in (test_frontmatter, test_three_sections, test_reverse_is_conditional,
                test_verdicts_line_up, test_literal_paths_resolve,
-               test_fallback_commands_run, test_no_stale_host_names):
+               test_fallback_commands_run, test_no_stale_host_names,
+               test_reference_links_resolve):
         fn(text)
     for f in FAILS:
         print("FAIL ", f)
@@ -194,7 +204,7 @@ def main():
         return 1
     print("PASS  %d checks: frontmatter, three jobs, §3.5 conditional + legal, verdicts, "
           "paths, grep and printf fallbacks (newline-safe, grammar-clean, findable) "
-          "agree with the CLI" % len(CHECKS))
+          "agree with the CLI, reference links resolve" % len(CHECKS))
     return 0
 
 

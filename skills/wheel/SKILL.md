@@ -12,7 +12,7 @@ description: 找最好解法：動手前查三軸 prior-art（官方文檔／社
 
 ## 0. 先查之前的決定
 
-引數是 `f`／`force`／`off`／`pause` → 只跑 §6.5 對應那行，不查三軸，回一句狀態就停。引數以 `fix` 開頭，或題目本身是錯誤訊息／故障症狀 → 照 [references/fix.md](references/fix.md) 跑（仍先做下面的 `force status`）。其餘先跑 `force status`，`on` 就整輪照 §6.5。
+引數是 `f`／`force`／`off`／`pause` → 先讀 [references/force.md](references/force.md)，只執行對應指令，不查三軸，回一句狀態就停。引數以 `fix` 開頭，或題目本身是錯誤訊息／故障症狀 → 照 [references/fix.md](references/fix.md) 跑（仍先做下面的 `force status`）。其餘先跑 `force status`，`on` 就整輪照 [references/force.md](references/force.md)。
 
 ```bash
 python3 <本 skill 目錄>/scripts/wheel_registry.py find "<關鍵字1>" "<關鍵字2>" "<英文說法>"
@@ -75,7 +75,7 @@ Electron／APK／binary／私有 registry 包；有公開源碼或 sourcemap 就
 
 ## 6.5 Force mode
 
-失敗兩次後下一筆裁決只准膠水（禁止自造）。符合 §0 條件（引數 f/force/off/pause，或 force status 為 on）時，先讀 [references/force.md](references/force.md) 再繼續。
+失敗兩次後下一筆裁決只准膠水（禁止自造）。指令與流程 → [references/force.md](references/force.md)。
 
 ## 7. 輸出
 
