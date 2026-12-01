@@ -75,7 +75,7 @@ Electron／APK／binary／私有 registry 包；有公開源碼或 sourcemap 就
 
 ## 6.5 Force mode
 
-失敗兩次後下一筆裁決只准膠水（禁止自造）。指令與流程 → [references/force.md](references/force.md)。
+force 啟用時下一筆裁決只准膠水（禁止自造；pause 模式則先停手給選項）。指令與流程 → [references/force.md](references/force.md)。
 
 ## 7. 輸出
 
