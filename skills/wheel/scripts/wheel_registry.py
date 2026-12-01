@@ -321,7 +321,11 @@ def cmd_add(args):
     # it rather than for a missing receipt.
     mode, detail, receipt = "searched", "", None
     if not bad:
-        if all(part in NO_SEARCH_VERDICTS for part in verdict.split(VERDICT_SEP)):
+        # 免查證登記：不做／換題本來就豁免；設定／採用在社群軸按需制下多數不跑社群，
+        # 無警示（首選欄沒寫「警示」）也豁免；帶警示仍需收據。
+        parts = verdict.split(VERDICT_SEP)
+        if all(part in NO_SEARCH_VERDICTS for part in parts) or \
+           (all(part in ("不做", "換題", "設定", "採用") for part in parts) and "警示" not in choice):
             mode = "no-search"
         elif quick:
             mode = "quick"

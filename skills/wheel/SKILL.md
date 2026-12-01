@@ -32,7 +32,7 @@ python3 <本 skill 目錄>/scripts/wheel_registry.py find "<關鍵字1>" "<關�
 | 深度 | 何時 | 要跑 |
 |---|---|---|
 | Quick | 易回退的小腳本、版本號（除錯題不算 Quick） | 本機＋輪子軸，≤3 次查詢；登記用 `add --quick` |
-| Standard | 模組、新依賴、選型 | 三軸；社群軸跑 `wheel_community.py`，至少兩個來源有回應；輪子要有採用量 |
+| Standard | 模組、新依賴、選型 | 本機＋官方＋輪子先跑；**社群軸按需**：候選 ≥2 難抉擇、首選帶警示、或官方說法與實測矛盾才跑 `wheel_community.py`；輪子只要進決選的 1–2 個有採用量 |
 | Full | 子系統、難回退 | 三軸＋讀首選原始碼＋查維護者 |
 | Full＋逆向 | 目標是閉源產物 | Full＋§3.5 |
 
@@ -40,9 +40,9 @@ python3 <本 skill 目錄>/scripts/wheel_registry.py find "<關鍵字1>" "<關�
 
 - **本機**：`which`／`--help`／已裝依賴／原生設定能否直接解。
 - **官方**：文件 MCP（context7）、官方文件、release notes（版本號以 release 頁為準）；降級 `site:<官方域>` 網搜。
-- **社群**：`python3 <本 skill 目錄>/scripts/wheel_community.py "<問題或錯誤原文>" "<通用說法>" "<英文說法>"`，一次查 GitHub issues／PRs／Discussions、HN、Stack Overflow、Reddit 並留收據；沒有收據 `add` 不放行。各來源印狀態：`ok`／`no-results` 是有回應，其餘（限流、被擋、連不上、略過）是沒回應，寫進「降級：」，不寫成「沒人提」。讀留言再下結論；幾組說法要換視角；對首選另查一次反證；首選的文件說它建在誰上面就追一層。讀法、停止條件、中文社群與 Reddit 被擋時的補法 → [references/community.md](references/community.md)。
+- **社群**：`python3 <本 skill 目錄>/scripts/wheel_community.py "<問題或錯誤原文>" "<通用說法>" "<英文說法>"`，一次查 GitHub issues／PRs／Discussions、HN、Stack Overflow、Reddit 並留收據；沒有收據 `add` 不放行。各來源印狀態：`ok`／`no-results` 是有回應，其餘（限流、被擋、連不上、略過）是沒回應，寫進「降級：」，不寫成「沒人提」。讀留言再下結論；幾組說法要換視角；對首選的反證只在帶警示或難回退時查；首選的文件說它建在誰上面就追一層。讀法、停止條件、中文社群與 Reddit 被擋時的補法 → [references/community.md](references/community.md)。
 - **輪子**：`gh search repos "<q>" --sort stars --limit 10`、`gh search code "<API>"`、`npm view`／`pip index versions`／`brew search`。
-- **採用量**：`curl -s "https://api.deps.dev/v3/projects/github.com%2F<owner>%2F<repo>"`（stars／授權／OpenSSF）；`https://api.npmjs.org/downloads/point/last-month/<pkg>`、`https://pypistats.org/api/packages/<pkg>/recent`；非套件看 release 下載數或 `brew info`；都沒有寫「採用量不明」。
+- **採用量**（只查進決選的 1–2 個，不是每個候選都查）：`curl -s "https://api.deps.dev/v3/projects/github.com%2F<owner>%2F<repo>"`（stars／授權／OpenSSF）；`https://api.npmjs.org/downloads/point/last-month/<pkg>`、`https://pypistats.org/api/packages/<pkg>/recent`；非套件看 release 下載數或 `brew info`；都沒有寫「採用量不明」。
 
 `gh` 未登入 → 改 `curl -s "https://api.github.com/search/{issues,repositories}?q=<q>&per_page=10"`（免登入），不叫使用者登入。缺的 lane 寫進卡片「降級：」；三軸全不可用 → 卡片標「未查證」。不拿訓練印象冒充查證。
 
