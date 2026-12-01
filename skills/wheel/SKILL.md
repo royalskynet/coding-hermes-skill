@@ -73,21 +73,9 @@ Electron／APK／binary／私有 registry 包；有公開源碼或 sourcemap 就
 - 不做／換題／設定／採用且無警示 → 直接做。
 - 自造，或帶警示（授權、活躍度、難回退）的採用／改用 → 有第二意見工具（另一模型、reviewer agent）就送問題、候選、淘汰理由（不送整檔、不送密鑰）；不同意 → 補查一輪（只一次）→ 帶警示照做。沒有 → 卡片寫一句自造理由後繼續。
 
-## 6.5 Force mode（失敗兩次後，下一筆裁決只准膠水）
+## 6.5 Force mode
 
-wheel 發動過的 session 裡，同一動作連續失敗兩次，Genie `fail_streak` 會自動呼叫 `force trip`，結果注入 context。計數由 fail_streak 負責，這裡不再數一次。trip 依 `on_fail2` 走兩條路：
-- `force`（預設）：開 force 一次。下一筆裁決只剩 不做／換題／設定／採用／改用／借鏡，**禁止自造**。只用社群現成輪子或做法膠水收尾。`add` 遇到含自造的裁決會回 exit 2。
-- `pause`：先停手，給三個選項：收尾、換路（重跑 wheel 換裁決）、`/wheel f`。
-
-force 只管一筆裁決：`add` 成功登記後自動解除；沒用掉的隔 1 天失效。`/wheel f` 手動開的也一樣。
-
-```bash
-S=<本 skill 目錄>/scripts/wheel_registry.py
-python3 $S force on manual "使用者 /wheel f"   # /wheel f、/wheel force
-python3 $S force off                            # /wheel off（提早解除）
-python3 $S force mode pause                     # 失敗兩次改成先停手給選項；改回 force mode force
-```
-force 開著時，自造候選全淘汰，淘汰理由寫「force mode」。三軸找不到可膠水的現成做法 → 裁決填「不做」或「換題」，回報缺口，不偷偷自造。
+失敗兩次後下一筆裁決只准膠水（禁止自造）。符合 §0 條件（引數 f/force/off/pause，或 force status 為 on）時，先讀 [references/force.md](references/force.md) 再繼續。
 
 ## 7. 輸出
 
@@ -115,10 +103,4 @@ python3 <本 skill 目錄>/scripts/wheel_registry.py add "<裁決>" "<問題一�
 `add` 要有 120 分鐘內的社群收據（一張收據放行一張卡），沒有回 exit 2：補跑社群軸，不改用 `--quick` 繞過。豁免只有兩種：Quick 深度用 `add --quick …`，裁決只有 不做／換題。`audit` 子指令統計歷來登記的查證狀況。
 裁決只用 §5 的 7 詞，混合用全形 `｜` 串接（`設定｜借鏡`），警示寫進首選欄。`check` 子指令檢查整本登記簿。
 
-腳本不在時（第五欄自填今天＋30／90／180 天）：
-
-```bash
-mkdir -p ~/.wheel
-[ -s ~/.wheel/registry.tsv ] && [ "$(tail -c1 ~/.wheel/registry.tsv)" = "" ] || echo >> ~/.wheel/registry.tsv
-printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%F)" "<裁決>" "<問題一句>" "<首選>" "<YYYY-MM-DD>" >> ~/.wheel/registry.tsv
-```
+腳本不在時 → 照 [references/manual-register.md](references/manual-register.md) 手動登記。

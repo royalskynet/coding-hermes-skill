@@ -62,11 +62,19 @@ def shell(script, env_extra, cwd):
 
 def fallback_block():
     """SKILL.md §7's bare-printf snippet, placeholders filled, verbatim otherwise."""
-    text = body()
-    m = re.search(r"```bash\n(mkdir -p ~/\.wheel.*?)```", text, re.S)
-    if not m:
-        return "false  # SKILL.md §7 has no printf fallback block"
-    block = m.group(1)
+    block = None
+    for path in (SKILL, os.path.join(os.path.dirname(HERE), "references", "manual-register.md")):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        m = re.search(r"```bash\n(mkdir -p ~/\.wheel.*?)```", text, re.S)
+        if m:
+            block = m.group(1)
+            break
+    if block is None:
+        return "false  # no printf fallback block in SKILL.md or references/manual-register.md"
     for key, value in (("<裁決>", "設定｜借鏡"), ("<問題一句>", "測試問題"),
                        ("<首選>", "首選"), ("<YYYY-MM-DD>", "2099-12-31")):
         block = block.replace(key, value)
